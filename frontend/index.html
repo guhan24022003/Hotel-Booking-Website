@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guhan Hotel Booking Website - Discover beautiful stays across Tamil Nadu.">
+  <title>Guhan Hotel Booking Website</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">GH</span>
+      <span>Guhan Hotels</span>
+    </a>
+    <nav>
+      <a href="#hotels">Hotels</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#features">Features</a>
+      <button class="outline-btn" onclick="openLogin()">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">TAMIL NADU • STAY • EXPLORE</p>
+        <h1>Find a stay that feels <span>like home.</span></h1>
+        <p class="hero-text">Discover comfortable hotels, peaceful resorts and memorable stays across Tamil Nadu.</p>
+
+        <div class="search-box">
+          <div class="field">
+            <label>Destination</label>
+            <select id="city">
+              <option value="">Any destination</option>
+              <option>Chennai</option>
+              <option>Coimbatore</option>
+              <option>Madurai</option>
+              <option>Salem</option>
+              <option>Thanjavur</option>
+              <option>Trichy</option>
+              <option>Ooty</option>
+              <option>Kodaikanal</option>
+              <option>Kanyakumari</option>
+              <option>Rameswaram</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Check-in</label>
+            <input type="date" id="checkin">
+          </div>
+          <div class="field">
+            <label>Check-out</label>
+            <input type="date" id="checkout">
+          </div>
+          <div class="field">
+            <label>Guests</label>
+            <select id="guests">
+              <option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option>
+            </select>
+          </div>
+          <button class="search-btn" onclick="searchHotels()">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-row">
+      <div><strong>100+</strong><span>Demo stays</span></div>
+      <div><strong>13</strong><span>Destinations</span></div>
+      <div><strong>4.8/5</strong><span>Guest rating</span></div>
+      <div><strong>24/7</strong><span>Support concept</span></div>
+    </section>
+
+    <section id="destinations" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE TAMIL NADU</p>
+          <h2>Popular destinations</h2>
+        </div>
+        <p>Plan your next trip around the places you love.</p>
+      </div>
+      <div class="destination-grid">
+        <button class="destination-card d1" onclick="chooseCity('Ooty')"><span>Ooty</span><small>Hills & nature</small></button>
+        <button class="destination-card d2" onclick="chooseCity('Kodaikanal')"><span>Kodaikanal</span><small>Cool mountain escape</small></button>
+        <button class="destination-card d3" onclick="chooseCity('Thanjavur')"><span>Thanjavur</span><small>Heritage & culture</small></button>
+        <button class="destination-card d4" onclick="chooseCity('Chennai')"><span>Chennai</span><small>City & coastline</small></button>
+      </div>
+    </section>
+
+    <section id="hotels" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURATED STAYS</p>
+          <h2>Recommended hotels</h2>
+        </div>
+        <div class="filters">
+          <select id="priceFilter" onchange="renderHotels()">
+            <option value="all">All prices</option>
+            <option value="low">Under ₹3,000</option>
+            <option value="mid">₹3,000–₹5,000</option>
+            <option value="high">Above ₹5,000</option>
+          </select>
+          <select id="ratingFilter" onchange="renderHotels()">
+            <option value="all">All ratings</option>
+            <option value="4.5">4.5+</option>
+            <option value="4.7">4.7+</option>
+          </select>
+        </div>
+      </div>
+      <div id="hotelGrid" class="hotel-grid"></div>
+    </section>
+
+    <section id="features" class="section feature-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">WHY STAYNEST STYLE?</p><h2>Everything in one place</h2></div>
+      </div>
+      <div class="feature-grid">
+        <article><span>01</span><h3>Easy discovery</h3><p>Search destinations and compare stays with a clean, simple interface.</p></article>
+        <article><span>02</span><h3>Smart booking</h3><p>Select a room, enter guest details and receive a booking confirmation.</p></article>
+        <article><span>03</span><h3>Responsive design</h3><p>Designed to feel polished across phones, tablets and desktop screens.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Guhan Hotel Booking Website</strong>
+      <p>Developed by Guhan</p>
+    </div>
+    <div>
+      <p>guhanvikas@gmail.com</p>
+      <p>+91 70107 97593</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal()">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
